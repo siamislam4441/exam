@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>বিসিএস প্রিলিমিনারি বিশেষ প্রস্তুতি — ৭০টি কঠিন MCQ প্রশ্নপত্র</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Hind Siliguri & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            bengali: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
+            sans: ['"Inter"', '"Hind Siliguri"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+    /* Custom scrollbar for dark theme */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .option-card {
+      transition: all 0.18s ease-in-out;
+    }
+    .option-card:hover:not(.disabled) {
+      transform: translateY(-1px);
+      border-color: #6366f1;
+    }
+    .palette-btn {
+      transition: all 0.15s ease;
+    }
+    .palette-btn:hover {
+      transform: scale(1.06);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#0b1120] text-slate-100 selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Title & Subtitle -->
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h1 class="text-lg sm:text-xl md:text-2xl font-bold text-white leading-tight flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 shrink-0">
+                <i class="fa-solid fa-graduation-cap text-sm"></i>
+              </span>
+              <span>বিসিএস প্রিলিমিনারি বিশেষ প্রস্তুতি — ৭০টি কঠিন MCQ প্রশ্নপত্র</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5 ml-10">
+              ৪০তম, ৪১তম ও ৪৭তম বিসিএস প্রিলিমিনারি থেকে বাছাইকৃত (Hard / Analytical)
+            </p>
+          </div>
+          <!-- Mobile Upload Trigger -->
+          <button onclick="openUploadModal()" title="কাস্টম প্রশ্ন আপলোড" class="lg:hidden shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition">
+            <i class="fa-solid fa-file-arrow-up text-indigo-400"></i>
+          </button>
+        </div>
+
+        <!-- Exam Info Badges & Timer -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-200 border border-slate-700">
+            <i class="fa-solid fa-list-ol text-indigo-400"></i> মোট প্রশ্ন: <strong id="totalQBadge" class="text-white">৭০</strong>টি
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-200 border border-slate-700">
+            <i class="fa-solid fa-star text-amber-400"></i> পূর্ণমান: <strong id="fullMarksBadge" class="text-white">৭০</strong>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-rose-950/50 text-rose-300 border border-rose-800/60">
+            <i class="fa-solid fa-minus-circle text-rose-400"></i> নেগেটিভ: <strong class="text-rose-200">০.৫০</strong>
+          </span>
+          <!-- Live Countdown Timer -->
+          <div id="timerBox" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-indigo-950/70 text-indigo-300 border border-indigo-700/60 shadow-inner">
+            <i class="fa-regular fa-clock text-indigo-400"></i>
+            <span id="timerDisplay" class="font-mono tracking-wider">45:00</span>
+          </div>
+          <!-- Desktop Upload Trigger -->
+          <button onclick="openUploadModal()" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition">
+            <i class="fa-solid fa-file-arrow-up text-indigo-400"></i> কাস্টম প্রশ্ন
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-28">
+
+    <!-- ==================== EXAM VIEW ==================== -->
+    <div id="examView" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      
+      <!-- Left / Main Questions Column -->
+      <div class="lg:col-span-8 flex flex-col gap-4">
+        
+        <!-- Controls Bar: Section Tabs + View Mode Toggle -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-layer-group text-indigo-400"></i> বিভাগ নির্বাচন করুন
+            </span>
+            <!-- View Mode Toggle -->
+            <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800 self-start sm:self-auto">
+              <button id="modeSingleBtn" onclick="setViewMode('single')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+                <i class="fa-regular fa-square"></i> একটি করে প্রশ্ন
+              </button>
+              <button id="modeAllBtn" onclick="setViewMode('all')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-bars-staggered"></i> সব প্রশ্ন একসাথে
+              </button>
+            </div>
+          </div>
+
+          <!-- Section Tabs -->
+          <div id="sectionTabs" class="flex flex-wrap gap-2">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Question Cards Container -->
+        <div id="questionsContainer" class="flex flex-col gap-4">
+          <!-- Dynamically populated -->
+        </div>
+
+      </div>
+
+      <!-- Right Sidebar: Question Palette & Legend -->
+      <aside class="lg:col-span-4">
+        <div class="lg:sticky lg:top-28 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-lg">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-grid-2 text-indigo-400"></i> প্রশ্ন প্যালেট (১–<span id="paletteTotalCount">৭০</span>)
+            </h2>
+            <span id="progressPercent" class="text-xs font-semibold text-indigo-400 bg-indigo-950/60 border border-indigo-800/50 px-2 py-0.5 rounded-full">0% সম্পন্ন</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-4">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <!-- Status Legend -->
+          <div class="grid grid-cols-3 gap-2 mb-4 text-xs">
+            <div class="flex items-center gap-1.5 bg-slate-950/60 border border-slate-800 rounded-lg px-2 py-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+              <span class="text-slate-300 truncate">উত্তর (<strong id="legendAnswered">০</strong>)</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-slate-950/60 border border-slate-800 rounded-lg px-2 py-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+              <span class="text-slate-300 truncate">স্কিপ (<strong id="legendSkipped">০</strong>)</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-slate-950/60 border border-slate-800 rounded-lg px-2 py-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0"></span>
+              <span class="text-slate-300 truncate">বাকি (<strong id="legendUnanswered">৭০</strong>)</span>
+            </div>
+          </div>
+
+          <!-- Palette Grid -->
+          <div id="questionPalette" class="grid grid-cols-7 sm:grid-cols-10 lg:grid-cols-7 gap-1.5 max-h-[340px] overflow-y-auto pr-1">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Quick Submit inside Sidebar -->
+          <button onclick="openSubmitModal()" class="w-full mt-4 py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white font-semibold text-sm shadow-lg shadow-indigo-900/30 transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> পরীক্ষা সাবমিট করুন
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ==================== RESULT & REVIEW VIEW ==================== -->
+    <div id="resultView" class="hidden animate-fade-in">
+      <!-- Scoreboard Summary Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-8 shadow-2xl mb-6 relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-950/60 text-emerald-300 border border-emerald-700/50 mb-2">
+                <i class="fa-solid fa-circle-check"></i> পরীক্ষা সম্পন্ন হয়েছে
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white">আপনার ফলাফল ও বিশ্লেষণ</h2>
+              <p id="resultRemark" class="text-slate-400 text-sm sm:text-base mt-1">নেগেটিভ মার্কিং (প্রতি ভুল উত্তরে -০.৫০) হিসাব করে চূড়ান্ত নম্বর প্রদান করা হয়েছে।</p>
+            </div>
+            <div class="flex items-center gap-4 bg-slate-950/80 border border-slate-800 rounded-2xl px-6 py-4 shrink-0">
+              <div class="text-center">
+                <div class="text-xs text-slate-400 mb-0.5">মোট প্রাপ্ত নম্বর</div>
+                <div class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-emerald-400" id="finalScoreDisplay">০.০০</div>
+                <div class="text-xs text-slate-500 mt-0.5">পূর্ণমান: <span id="resultFullMarks">৭০</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-6">
+            <div class="bg-emerald-950/30 border border-emerald-800/40 rounded-2xl p-3.5 text-center">
+              <div class="text-emerald-400 text-xl font-bold" id="resCorrect">০</div>
+              <div class="text-xs text-emerald-200/80 mt-0.5">সঠিক উত্তর (+১.০০)</div>
+            </div>
+            <div class="bg-rose-950/30 border border-rose-800/40 rounded-2xl p-3.5 text-center">
+              <div class="text-rose-400 text-xl font-bold" id="resWrong">০</div>
+              <div class="text-xs text-rose-200/80 mt-0.5">ভুল উত্তর (-০.৫০)</div>
+            </div>
+            <div class="bg-amber-950/30 border border-amber-800/40 rounded-2xl p-3.5 text-center">
+              <div class="text-amber-400 text-xl font-bold" id="resSkipped">০</div>
+              <div class="text-xs text-amber-200/80 mt-0.5">স্কিপ / উত্তর দেননি</div>
+            </div>
+            <div class="bg-fuchsia-950/30 border border-fuchsia-800/40 rounded-2xl p-3.5 text-center">
+              <div class="text-fuchsia-400 text-xl font-bold" id="resNegative">০.০০</div>
+              <div class="text-xs text-fuchsia-200/80 mt-0.5">নেগেটিভ কাটা গেছে</div>
+            </div>
+            <div class="bg-sky-950/30 border border-sky-800/40 rounded-2xl p-3.5 text-center col-span-2 sm:col-span-1">
+              <div class="text-sky-400 text-xl font-bold font-mono" id="resTimeTaken">00:00</div>
+              <div class="text-xs text-sky-200/80 mt-0.5">সময় লেগেছে</div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800">
+            <div class="flex flex-wrap gap-2" id="reviewFilters">
+              <button onclick="filterReview('all')" data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">সবগুলো</button>
+              <button onclick="filterReview('correct')" data-filter="correct" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">সঠিক</button>
+              <button onclick="filterReview('wrong')" data-filter="wrong" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">ভুল</button>
+              <button onclick="filterReview('skipped')" data-filter="skipped" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">স্কিপ</button>
+            </div>
+            <button onclick="retakeExam()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-lg shadow-emerald-900/30 transition flex items-center gap-2">
+              <i class="fa-solid fa-rotate-right"></i> আবার পরীক্ষা দিন
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Answer Review List -->
+      <div id="reviewContainer" class="flex flex-col gap-4">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Fixed Bottom Submit Bar (Only visible during Exam) -->
+  <div id="bottomSubmitBar" class="fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 shadow-[0_-8px_30px_rgba(0,0,0,0.4)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm">
+        <span class="text-slate-300">উত্তর: <strong id="barAnswered" class="text-emerald-400">০</strong></span>
+        <span class="text-slate-300">স্কিপ: <strong id="barSkipped" class="text-amber-400">০</strong></span>
+        <span class="text-slate-300">বাকি: <strong id="barRemaining" class="text-slate-100">৭০</strong></span>
+      </div>
+      <button onclick="openSubmitModal()" class="shrink-0 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-sm shadow-lg shadow-indigo-900/40 transition flex items-center gap-2">
+        <i class="fa-solid fa-check-double"></i> <span>সাবমিট করুন</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== SUBMIT CONFIRMATION MODAL ==================== -->
+  <div id="submitModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl animate-fade-in">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center border border-indigo-500/30">
+          <i class="fa-solid fa-circle-question text-lg"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-white">পরীক্ষা সাবমিট করবেন?</h3>
+          <p class="text-xs text-slate-400">সাবমিট করার পর উত্তর পরিবর্তন করা যাবে না।</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 mb-5 text-center">
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+          <div class="text-lg font-bold text-emerald-400" id="modalAnswered">০</div>
+          <div class="text-[11px] text-slate-400">উত্তর দিয়েছেন</div>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+          <div class="text-lg font-bold text-amber-400" id="modalSkipped">০</div>
+          <div class="text-[11px] text-slate-400">স্কিপ করেছেন</div>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+          <div class="text-lg font-bold text-slate-200" id="modalRemaining">৭০</div>
+          <div class="text-[11px] text-slate-400">বাকি আছে</div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5">
+        <button onclick="closeSubmitModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition">ফিরে যান</button>
+        <button onclick="submitExam()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-lg transition flex items-center gap-1.5">
+          <i class="fa-solid fa-paper-plane"></i> নিশ্চিত সাবমিট
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM PDF / JSON UPLOAD MODAL ==================== -->
+  <div id="uploadModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-file-arrow-up text-indigo-400"></i> কাস্টম প্রশ্ন আপলোড (JSON)
+        </h3>
+        <button onclick="closeUploadModal()" class="text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-400 mb-4 leading-relaxed">
+        বর্তমানে আপনার আপলোড করা ৭০টি বিসিএস প্রশ্নপত্র প্রি-লোড করা আছে। আপনি চাইলে নিজের তৈরি JSON ফাইল আপলোড করে নতুন পরীক্ষা শুরু করতে পারেন।
+      </p>
+
+      <div class="bg-slate-950 border border-dashed border-slate-700 rounded-xl p-5 text-center mb-4">
+        <input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="handleJsonUpload(event)">
+        <label for="jsonFileInput" class="cursor-pointer flex flex-col items-center gap-2">
+          <i class="fa-solid fa-cloud-arrow-up text-3xl text-indigo-400"></i>
+          <span class="text-sm font-medium text-slate-200">JSON ফাইল নির্বাচন করুন</span>
+          <span class="text-xs text-slate-500">ফরম্যাট: [{"id":1,"section":"ক-বিভাগ","q":"...","options":["...","...","...","..."],"ans":0}]</span>
+        </label>
+      </div>
+
+      <div id="uploadStatus" class="text-xs mb-4 hidden"></div>
+
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="resetToDefaultQuestions()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition">
+          ডিফল্ট ৭০টি প্রশ্ন লোড করুন
+        </button>
+        <button onclick="closeUploadModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 right-4 z-50 hidden bg-slate-800 border border-slate-700 text-white px-4 py-2.5 rounded-xl shadow-xl text-sm flex items-center gap-2">
+    <i class="fa-solid fa-circle-info text-indigo-400"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script>
+    // ==================== DEFAULT 70 BCS QUESTIONS ====================
+    const DEFAULT_SECTIONS = [
+      { id: 'all', name: 'সব বিভাগ', range: [1, 70] },
+      { id: 'ক', name: 'ক-বিভাগ: বাংলাদেশ বিষয়াবলি', range: [1, 20] },
+      { id: 'খ', name: 'খ-বিভাগ: আন্তর্জাতিক ও ভূগোল', range: [21, 40] },
+      { id: 'গ', name: 'গ-বিভাগ: বাংলা ভাষা ও সাহিত্য', range: [41, 55] },
+      { id: 'ঘ', name: 'ঘ-বিভাগ: বিজ্ঞান, আইটি ও নৈতিকতা', range: [56, 64] },
+      { id: 'ঙ', name: 'ঙ-বিভাগ: ইংরেজি ভাষা ও সাহিত্য', range: [65, 70] }
+    ];
+
+    const DEFAULT_QUESTIONS = [
+      // ক-বিভাগ: বাংলাদেশ বিষয়াবলি (1-20)
+      { id: 1, section: 'ক', q: "আলাউদ্দিন হোসেন শাহ কখন বৃহত্তর বাংলা শাসন করেন? [৪০তম বিসিএস]", options: ["১৪৯৮-১৫১৬ খ্রিষ্টাব্দ", "১৪৯৮-১৫১৭ খ্রিষ্টাব্দ", "১৪৯৮-১৫১৮ খ্রিষ্টাব্দ", "১৪৯৮-১৫১৯ খ্রিষ্টাব্দ"], ans: 3 },
+      { id: 2, section: 'ক', q: "সংবিধানের কোন সংশোধনকে 'first distortion of constitution' বলে আখ্যায়িত করা হয়? [৪০তম বিসিএস]", options: ["৫ম সংশোধন", "৪র্থ সংশোধন", "৩য় সংশোধন", "২য় সংশোধন"], ans: 0 },
+      { id: 3, section: 'ক', q: "স্বাধীনতার ঘোষণাপত্র সংবিধানের কততম তফসিলে সংযোজন করা হয়েছে? [৪০তম বিসিএস]", options: ["চতুর্থ", "পঞ্চম", "ষষ্ঠ", "সপ্তম"], ans: 3 },
+      { id: 4, section: 'ক', q: "সংবিধানের কোন অনুচ্ছেদে 'সরকারি কর্ম কমিশন' (PSC) গঠনের উল্লেখ আছে? [৪০তম বিসিএস]", options: ["১৩৭ নং অনুচ্ছেদে", "১৩৫ নং অনুচ্ছেদে", "১৩৮ নং অনুচ্ছেদে", "১৩৪ নং অনুচ্ছেদে"], ans: 0 },
+      { id: 5, section: 'ক', q: "বঙ্গবন্ধুসহ আগরতলা ষড়যন্ত্র মামলায় মোট আসামী সংখ্যা ছিল কত জন? [৪০তম বিসিএস]", options: ["৩৪ জন", "৩৫ জন", "৩৬ জন", "৩২ জন"], ans: 1 },
+      { id: 6, section: 'ক', q: "Almond ও Powel চাপ সৃষ্টিকারী গোষ্ঠীকে বিভক্ত করেছেন- [৪০তম বিসিএস]", options: ["৩ ভাগে", "৪ ভাগে", "৫ ভাগে", "৬ ভাগে"], ans: 1 },
+      { id: 7, section: 'ক', q: "'Let there be Light'-বিখ্যাত ছবিটি পরিচালনা করেন- [৪০তম বিসিএস]", options: ["আমজাদ হোসেন", "জহির রায়হান", "খান আতাউর রহমান", "শেখ নিয়ামত আলী"], ans: 1 },
+      { id: 8, section: 'ক', q: "বঙ্গবন্ধুর ঐতিহাসিক ৭ই মার্চের ভাষণ সংবিধানের কোন তফসিলে অন্তর্ভুক্ত করা হয়েছে? [৪০তম বিসিএস]", options: ["চতুর্থ তফসিল", "পঞ্চম তফসিল", "ষষ্ঠ তফসিল", "সপ্তম তফসিল"], ans: 1 },
+      { id: 9, section: 'ক', q: "মুক্তিযুদ্ধকালে কোলকাতার ৮, থিয়েটার রোডে 'বাংলাদেশ বাহিনী' কখন গঠন করা হয়? [৪১তম বিসিএস]", options: ["এপ্রিল ১০, ১৯৭১", "এপ্রিল ১১, ১৯৭১", "এপ্রিল ১২, ১৯৭১", "এপ্রিল ১৩, ১৯৭১"], ans: 1 },
+      { id: 10, section: 'ক', q: "কোন অনুচ্ছেদ বলে বাংলাদেশের সংবিধানের মৌলিক বিধানাবলী পরিবর্তনযোগ্য নয়? [৪১তম/৪৭তম বিসিএস]", options: ["অনুচ্ছেদ ৭", "অনুচ্ছেদ ৭ (ক)", "অনুচ্ছেদ ৭ (খ)", "অনুচ্ছেদ ৮"], ans: 2 },
+      { id: 11, section: 'ক', q: "'মাৎস্যন্যায়' বাংলার কোন সময়কাল নির্দেশ করে? [৪১তম বিসিএস]", options: ["৫ম-৬ষ্ঠ শতক", "৬ষ্ঠ-৭ম শতক", "৭ম-৮ম শতক", "৮ম-৯ম শতক"], ans: 2 },
+      { id: 12, section: 'ক', q: "ঐতিহাসিক ছয় দফা দাবিতে যে বিষয়টি অন্তর্ভুক্ত ছিল না- [৪১তম বিসিএস]", options: ["শাসনতান্ত্রিক কাঠামো", "কেন্দ্রীয় সরকারের ক্ষমতা", "স্বতন্ত্র মুদ্রা ব্যবস্থা", "বিচার ব্যবস্থা"], ans: 3 },
+      { id: 13, section: 'ক', q: "বাংলাদেশের সংবিধানের ত্রয়োদশ সংশোধনীর মূল বিষয় কী ছিল? [৪১তম বিসিএস]", options: ["বহুদলীয় ব্যবস্থা", "বাকশাল প্রতিষ্ঠা", "তত্ত্বাবধায়ক সরকার", "সংসদে মহিলা আসন"], ans: 2 },
+      { id: 14, section: 'ক', q: "সংবিধানের চেতনার বিপরীতে সামরিক শাসনকে বৈধতা দিতে কোন তফসিলের অপব্যবহার করা হয়? [৪১তম বিসিএস]", options: ["৪র্থ তফসিল", "৫ম তফসিল", "৬ষ্ঠ তফসিল", "৭ম তফসিল"], ans: 0 },
+      { id: 15, section: 'ক', q: "প্রান্তিক হ্রদ কোন জেলায় অবস্থিত? [৪১তম বিসিএস]", options: ["রাঙ্গামাটি", "খাগড়াছড়ি", "বান্দরবান", "সিলেট"], ans: 2 },
+      { id: 16, section: 'ক', q: "বাংলাদেশে মোট কতবার জরুরি অবস্থা জারি করা হয়েছে? [৪৭তম বিসিএস]", options: ["৫ বার", "৩ বার", "৪ বার", "৭ বার"], ans: 0 },
+      { id: 17, section: 'ক', q: "ঢাকা বিশ্ববিদ্যালয় বিল কত সালে আইনে পরিণত হয়? [৪৭তম বিসিএস]", options: ["০৭ মার্চ ১৯১৭", "১৮ মার্চ ১৯২০", "২১ মার্চ ১৯১৯", "১১ মার্চ ১৯১৮"], ans: 1 },
+      { id: 18, section: 'ক', q: "১৯৭৫ সালে একদলীয় শাসন ব্যবস্থায় কোন পত্রিকাটি নিষিদ্ধ ছিল? [৪৭তম বিসিএস]", options: ["দৈনিক ইত্তেফাক", "বাংলাদেশ অবজারভার", "দৈনিক গণকণ্ঠ", "বাংলাদেশ টাইমস"], ans: 2 },
+      { id: 19, section: 'ক', q: "বাংলাদেশের প্রথম আদমশুমারি অনুষ্ঠিত হয়- [৪০তম বিসিএস]", options: ["১৯৭২ সালে", "১৯৭৩ সালে", "১৯৭৪ সালে", "১৯৭৫ সালে"], ans: 2 },
+      { id: 20, section: 'ক', q: "বাংলাদেশে প্রথম ভ্যাট (VAT) চালু হয়- [৪০তম বিসিএস]", options: ["১৯৯১ সালে", "১৯৭৩ সালে", "১৯৮৬ সালে", "১৯৯৬ সালে"], ans: 0 },
+
+      // খ-বিভাগ: আন্তর্জাতিক বিষয়াবলি ও ভূগোল (21-40)
+      { id: 21, section: 'খ', q: "'V20' গ্রুপ কিসের সাথে সম্পর্কিত? [৪০তম বিসিএস]", options: ["কৃষি উন্নয়ন", "দারিদ্র্য বিমোচন", "জলবায়ু পরিবর্তন", "বিনিয়োগ সম্পর্কিত"], ans: 2 },
+      { id: 22, section: 'খ', q: "জাতিসংঘ সমুদ্র আইন কত সালে স্বাক্ষরিত হয়েছিল? [৪০তম বিসিএস]", options: ["১৯৭৯ সালে", "১৯৮২ সালে", "১৯৮৩ সালে", "১৯৯৮ সালে"], ans: 1 },
+      { id: 23, section: 'খ', q: "'Sunshine Policy'-এর সাথে কোন দুটি দেশ জড়িত? [৪০তম বিসিএস]", options: ["চীন, রাশিয়া", "উত্তর কোরিয়া, দক্ষিণ কোরিয়া", "জাপান, থাইল্যান্ড", "তাইওয়ান, হংকং"], ans: 1 },
+      { id: 24, section: 'খ', q: "চীন নিচের কোন আফ্রিকান দেশটিতে সামরিক ঘাঁটি স্থাপনের মাধ্যমে কৌশলগত সম্পর্ক স্থাপন করেছে? [৪০তম বিসিএস]", options: ["ইথিওপিয়া", "জাম্বিয়া", "লাইবেরিয়া", "জীবুতি"], ans: 3 },
+      { id: 25, section: 'খ', q: "'দ্যা আইডিয়া অব জাস্টিস'-গ্রন্থের রচয়িতা কে? [৪০তম বিসিএস]", options: ["মার্থা ন্যুসবাউম", "জোসেফ স্টিগলিটজ", "অমর্ত্য সেন", "জন রাউলস"], ans: 2 },
+      { id: 26, section: 'খ', q: "শ্রীলংকার কোন সমুদ্রবন্দর চীনের নিকট ৯৯ বছরের জন্য লিজ দেয়া হয়েছে? [৪০তম বিসিএস]", options: ["ত্রিঙ্কোমালী", "হাম্বানটোটা", "গল বন্দর", "পোর্ট অব কলম্বো"], ans: 1 },
+      { id: 27, section: 'খ', q: "নীচের কোন সংস্থাটির স্থায়ী সদর দপ্তর নেই? [৪০তম বিসিএস]", options: ["NATO", "NAM", "EU", "ASEAN"], ans: 1 },
+      { id: 28, section: 'খ', q: "জাতিসংঘের কোন সংস্থা বার্ষিক বিশ্ব বিনিয়োগ প্রতিবেদন প্রকাশ করে? [৪১তম বিসিএস]", options: ["WTO", "MIGA", "World Bank", "UNCTAD"], ans: 3 },
+      { id: 29, section: 'খ', q: "এশিয়াকে আফ্রিকা মহাদেশ থেকে পৃথক করেছে কোন প্রণালী? [৪১তম বিসিএস]", options: ["জিব্রাল্টার প্রণালী", "বসফরাস প্রণালী", "বাবেল মান্দেব প্রণালী", "বেরিং প্রণালী"], ans: 2 },
+      { id: 30, section: 'খ', q: "আন্তর্জাতিক মুদ্রা তহবিল (IMF) কোন সালে গঠিত হয়? [৪১তম বিসিএস]", options: ["১৯৪৪ সালে", "১৯৪৫ সালে", "১৯৪৮ সালে", "১৯৪৯ সালে"], ans: 1 },
+      { id: 31, section: 'খ', q: "ট্রান্সপারেন্সি ইন্টারন্যাশনাল কোন দেশ ভিত্তিক আন্তর্জাতিক সংস্থা? [৪১তম বিসিএস]", options: ["সুইডেন", "মার্কিন যুক্তরাষ্ট্র", "যুক্তরাজ্য", "জার্মানি"], ans: 3 },
+      { id: 32, section: 'খ', q: "ন্যাটো (NATO) চার্টারের কোন ধারায় সম্মিলিত প্রতিরক্ষার কথা উল্লেখ আছে? [৪৭তম বিসিএস]", options: ["আর্টিকেল-২", "আর্টিকেল-৩", "আর্টিকেল-৫", "আর্টিকেল-৬"], ans: 2 },
+      { id: 33, section: 'খ', q: "রোম সংবিধি (Rome Statute) এর ফলে কোন সংস্থাটি প্রতিষ্ঠিত হয়? [৪৭তম বিসিএস]", options: ["ICJ", "ICC", "IAEA", "EU"], ans: 1 },
+      { id: 34, section: 'খ', q: "কোন দেশগুলো মেডিসিন লাইন/সীমানা দ্বারা বিভক্ত? [৪৭তম বিসিএস]", options: ["ব্রাজিল ও বলিভিয়া", "যুক্তরাষ্ট্র ও কানাডা", "জার্মানি ও পোল্যান্ড", "মিশর ও সুদান"], ans: 1 },
+      { id: 35, section: 'খ', q: "১৯৪৭ সালে প্যালেস্টাইনকে বিভাজনের পরিকল্পনা জাতিসংঘের কোন প্রস্তাবের মাধ্যমে গৃহীত হয়? [৪৭তম বিসিএস]", options: ["১৮০ নং প্রস্তাব", "১৮১ নং প্রস্তাব", "১৬০ নং প্রস্তাব", "১৬১ নং প্রস্তাব"], ans: 1 },
+      { id: 36, section: 'খ', q: "ভারত ও পাকিস্তানের মধ্যে সিন্ধু নদের পানিবণ্টন চুক্তি কবে সম্পাদিত হয়? [৪৭তম বিসিএস]", options: ["১৯৬০", "১৯৬৬", "১৯৭৪", "১৯৭৫"], ans: 0 },
+      { id: 37, section: 'খ', q: "বর্তমানে অর্থনীতির ব্যাপ্তি অনুসারে বিশ্বের বৃহত্তম অর্থনৈতিক জোট কোনটি? [৪৭তম বিসিএস]", options: ["EU", "WTO", "RCEP", "AU"], ans: 2 },
+      { id: 38, section: 'খ', q: "কনরাড বিযুক্তি ভূ-অভ্যন্তরের কোন স্তরসমূহের মাঝে অবস্থান করে? [৪৭তম বিসিএস]", options: ["সিয়াল ও সিমা", "অশ্বমণ্ডল ও গুরুমণ্ডল", "গুরুমণ্ডল ও কেন্দ্রমণ্ডল", "সিমা ও অশ্বমণ্ডল"], ans: 0 },
+      { id: 39, section: 'খ', q: "ভূতাত্ত্বিক গঠন অনুযায়ী বাংলাদেশের কোন অঞ্চলে সবচেয়ে পুরাতন শিলা গঠন পাওয়া যায়? [৪৭তম বিসিএস]", options: ["সিলেট", "দিনাজপুর", "পার্বত্য চট্টগ্রাম", "মধ্যভাগের উচ্চভূমি"], ans: 1 },
+      { id: 40, section: 'খ', q: "প্রতি ৩০° দ্রাঘিমার স্থানান্তরে সময়ের ব্যবধান কত মিনিট হয়? [৪৭তম বিসিএস]", options: ["১৫ মিনিট", "৩০ মিনিট", "৬০ মিনিট", "১২০ মিনিট"], ans: 3 },
+
+      // গ-বিভাগ: বাংলা ভাষা ও সাহিত্য (41-55)
+      { id: 41, section: 'গ', q: "উল্লেখিতদের মধ্যে কে প্রাচীন যুগের কবি নন? [৪০তম বিসিএস]", options: ["কাহ্নপাদ", "লুইপাদ", "শান্তিপাদ", "রমনীপাদ"], ans: 3 },
+      { id: 42, section: 'গ', q: "উল্লেখিত কোন রচনাটি পুঁথি সাহিত্যের অন্তর্গত নয়? [৪০তম বিসিএস]", options: ["ময়মনসিংহ গীতিকা", "ইউসুফ জুলেখা", "পদ্মাবতী", "লাইলী মজনু"], ans: 0 },
+      { id: 43, section: 'গ', q: "\"কিন্তু আরম্ভের পূর্বেও আরম্ভ আছে। সন্ধ্যা বেলায় দীপ জ্বালার আগে সকাল বেলায় সলতে পাকানো\" বাক্যদ্বয় কোন রচনা থেকে উদ্ধৃত? [৪০তম বিসিএস]", options: ["নৌকাডুবি", "চোখের বালি", "যোগাযোগ", "শেষের কবিতা"], ans: 2 },
+      { id: 44, section: 'গ', q: "অন্যের রচনা থেকে চুরি করাকে বলা হয়- [৪০তম বিসিএস]", options: ["বেতসবৃত্তি", "পতঙ্গবৃত্তি", "জলৌকাবৃত্তি", "কুম্ভিলকবৃত্তি"], ans: 3 },
+      { id: 45, section: 'গ', q: "\"প্রোষিতভর্তৃকা\"-শব্দটির অর্থ কী? [৪০তম বিসিএস]", options: ["ভর্ৎসনাপ্রাপ্ত তরুণী", "যে নারীর স্বামী বিদেশে অবস্থান করে", "ভূমিতে প্রোথিত তরুমূল", "যে বিবাহিতা নারী পিত্রালয়ে অবস্থান করে"], ans: 1 },
+      { id: 46, section: 'গ', q: "'সর্বাঙ্গীণ' শব্দের সঠিক প্রকৃতি-প্রত্যয়- [৪০তম বিসিএস]", options: ["সর্বঙ্গ+ঈন", "সর্ব+অঙ্গীন", "সর্ব+ঙ্গীন", "সর্বাঙ্গ+ঈন"], ans: 3 },
+      { id: 47, section: 'গ', q: "'শ্রীকৃষ্ণকীর্তন' কাব্যের অংশ নয় কোনটি? [৪৭তম বিসিএস]", options: ["নৌকা খণ্ড", "হার খণ্ড", "রাধা বিরহ", "প্রণয় খণ্ড"], ans: 3 },
+      { id: 48, section: 'গ', q: "বিবৃত স্বরধ্বনি বলতে বোঝায়- [৪৭তম বিসিএস]", options: ["যে স্বরধ্বনি উচ্চারণে ঠোঁট বেশি খোলে", "যে স্বরধ্বনি উচ্চারণে জিভ উঁচু হয়", "যে স্বরধ্বনি অবিকৃতভাবে উচ্চারিত হয়", "যে স্বরধ্বনি উচ্চারণে বিকৃতি ঘটে"], ans: 0 },
+      { id: 49, section: 'গ', q: "'ঐক্যমত' শব্দটি কোন বিবেচনায় অশুদ্ধ নয়? [৪৭তম বিসিএস]", options: ["মতের ঐক্য- সমাসসাধিত ধরলে", "একমত+য- প্রত্যয়সাধিত ধরলে", "ঐক্য+মত - উপসর্গসাধিত ধরলে", "পারিভাষিক শব্দ ধরলে"], ans: 0 },
+      { id: 50, section: 'গ', q: "১৯৩৬ সালে কলিকাতা বিশ্ববিদ্যালয়ের বানান সংস্কারের মূল উদ্দেশ্য ছিল- [৪৭তম বিসিএস]", options: ["বানানকে উচ্চারণের কাছাকাছি নেওয়া", "বানানের ঐতিহ্যকে বজায় রাখা", "বানানের নিয়ম প্রণয়ন করা", "বানানে বিকল্প বর্জন করা"], ans: 0 },
+      { id: 51, section: 'গ', q: "অভিধানে ৎ, ং, ঃ, এই বর্ণগুলোর অবস্থান কোথায়? [৪৭তম বিসিএস]", options: ["স্বরবর্ণের আগে", "স্বরবর্ণের শেষে", "ব্যঞ্জনবর্ণের শেষে", "এদের নির্দিষ্ট অবস্থান নেই"], ans: 2 },
+      { id: 52, section: 'গ', q: "কোন কাব্যে আলাওল ব্যক্তিগত জীবনের কথা লিখেছেন? [৪৭তম বিসিএস]", options: ["পদ্মাবতী", "হপ্তপয়কর", "সিকান্দরনামা", "তোহফা"], ans: 0 },
+      { id: 53, section: 'গ', q: "সৈয়দ ওয়ালীউল্লাহর 'চাঁদের অমাবস্যা' উপন্যাসে কোন জীবনদর্শনের রূপায়ণ ঘটেছে? [৪৭তম বিসিএস]", options: ["মার্কসবাদ", "বাস্তববাদ", "অস্তিত্ববাদ", "পরাবাস্তববাদ"], ans: 2 },
+      { id: 54, section: 'গ', q: "'লুই ভণই গুরু পুচ্ছিঅ জান।' এখানে 'ভণই' শব্দের অর্থ কী? [৪৭তম বিসিএস]", options: ["বলে", "ভাবে", "চায়", "দেখে"], ans: 0 },
+      { id: 55, section: 'গ', q: "কাজী নজরুল ইসলামের কোন গ্রন্থটি বাজেয়াপ্ত হয়নি? [৪৭তম বিসিএস]", options: ["অগ্নিবীণা", "বিষের বাঁশি", "ভাঙার গান", "চন্দ্রবিন্দু"], ans: 0 },
+
+      // ঘ-বিভাগ: সাধারণ বিজ্ঞান, তথ্যপ্রযুক্তি ও নৈতিকতা (56-64)
+      { id: 56, section: 'ঘ', q: "আলট্রাসনোগ্রাফিতে ব্যবহৃত শব্দের কম্পাঙ্ক কত? [৪৭তম বিসিএস]", options: ["০.০১-০.১ মেগাহার্জ", "১-১০ মেগাহার্জ", "১০-২০ মেগাহার্জ", "২০-৩০ মেগাহার্জ"], ans: 1 },
+      { id: 57, section: 'ঘ', q: "একটি কম্পিউটারের প্রসেসরের ক্লক স্পিড ৪.০০ গিগা হার্জ হলে এর ক্লক সাইকেল টাইম কত? [৪৭তম বিসিএস]", options: ["০.২৫ ন্যানো সেকেন্ড (ns)", "২.৫ মাইক্রো সেকেন্ড (ms)", "৪ (ms)", "৪ (ns)"], ans: 0 },
+      { id: 58, section: 'ঘ', q: "হাইড্রোজেন বোমায় ক্রিয়া করে- [৪৭তম বিসিএস]", options: ["ফিশন বিক্রিয়া", "ফিউশন বিক্রিয়া", "ফিশন ও ফিউশন উভয়টিই", "সাধারণ রাসায়নিক বিক্রিয়া"], ans: 2 },
+      { id: 59, section: 'ঘ', q: "ফিটকিরিতে কত অণু পানি থাকে? [৪৭তম বিসিএস]", options: ["২৪", "১৫", "০৭", "০৫"], ans: 0 },
+      { id: 60, section: 'ঘ', q: "যে ইলেকট্রনিক লজিক গেইটের আউটপুট লজিক 0 শুধুমাত্র যখন সকল ইনপুট লজিক 1, তার নাম- [৪১তম বিসিএস]", options: ["AND গেইট", "OR গেইট", "NAND গেইট", "উপরের কোনটিই নয়"], ans: 2 },
+      { id: 61, section: 'ঘ', q: "নিচের কোনটি সঠিক নয়? (ডি-মরগ্যানের উপপাদ্য অনুযায়ী) [৪১তম বিসিএস]", options: ["(A+B)' = A'.B'", "(A+B)' = A'+B'", "(A.B.C)' = A'+B'+C'", "(A+B+C)' = A'.B'.C'"], ans: 1 },
+      { id: 62, section: 'ঘ', q: "অপারেটিং সিস্টেমে ভার্চুয়াল মেমোরি ব্যবহার করা হয়- [৪৭তম বিসিএস]", options: ["অনেক বেশি ডেটা সংরক্ষণের জন্য", "ক্লাউডে ডেটা সংরক্ষণের জন্য", "সেকেন্ডারি স্টোরেজ ব্যবহার করে RAM বাড়াতে", "এক্সটারনাল মেমোরি সংযোগের জন্য"], ans: 2 },
+      { id: 63, section: 'ঘ', q: "বাংলাদেশে 'নব-নৈতিকতা'র প্রবর্তক হলেন- [৪০তম বিসিএস]", options: ["মোহাম্মদ বরকতুল্লাহ", "জি. সি. দেব", "আরজ আলী মাতুব্বর", "আবদুল মতীন"], ans: 1 },
+      { id: 64, section: 'ঘ', q: "'বিপরীত বৈষম্য'-এর নীতিটি প্রয়োগ করা হয়- [৪০তম বিসিএস]", options: ["নারীদের ক্ষেত্রে", "সংখ্যালঘুদের ক্ষেত্রে", "প্রতিবন্ধীদের ক্ষেত্রে", "পিছিয়ে পড়া জনগোষ্ঠীর ক্ষেত্রে"], ans: 3 },
+
+      // ঙ-বিভাগ: ইংরেজি ভাষা ও সাহিত্য (65-70)
+      { id: 65, section: 'ঙ', q: "'Man's love is of man's life a thing apart, 'Tis woman's whole existence.' This is taken from the poem of - [৪০তম বিসিএস]", options: ["P. B. Shelley", "Lord Byron", "John Keats", "Edmund Spenser"], ans: 1 },
+      { id: 66, section: 'ঙ', q: "'The old order changeth, yielding place to new.' - This line is extracted from Tennyson's poem - [৪০তম বিসিএস]", options: ["The Lotos-Eaters", "Tithonus", "Locksley Hall", "Morte d' Arthur"], ans: 3 },
+      { id: 67, section: 'ঙ', q: "'Sweet Helen, make me immortal with a kiss.' The sentence has been taken from the play - [৪০তম বিসিএস]", options: ["Romeo and Juliet", "Caesar and Cleopatra", "Doctor Faustus", "Antony and Cleopatra"], ans: 2 },
+      { id: 68, section: 'ঙ', q: "'Time held me green and dying / Though I sang in my chains like the sea.' These lines have been quoted from Dylan Thomas' poem - [৪১তম বিসিএস]", options: ["The Flower", "Fern Hill", "By Fire", "After the Funeral"], ans: 1 },
+      { id: 69, section: 'ঙ', q: "'Call me if you have any problems regarding your work.' Here 'regarding' is a/an - [৪১তম বিসিএস]", options: ["gerund", "apposition", "preposition", "conjunction"], ans: 2 },
+      { id: 70, section: 'ঙ', q: "'Huffing and puffing, we arrived at the classroom door with only seven seconds to spare.' In this sentence the verb 'arrived' is - [৪১তম বিসিএস]", options: ["intransitive", "transitive", "causative", "defective"], ans: 0 }
+    ];
+
+    // ==================== STATE ====================
+    const OPTION_LABELS = ['ক', 'খ', 'গ', 'ঘ'];
+    const EXAM_DURATION_SEC = 45 * 60; // 45 minutes
+
+    let questions = [...DEFAULT_QUESTIONS];
+    let answers = {};      // { [qId]: optionIndex }
+    let skipped = new Set(); // Set of qId
+    let activeSection = 'all';
+    let viewMode = 'single'; // 'single' or 'all'
+    let currentIndex = 0;    // index within filtered questions
+    let isSubmitted = false;
+    let timeRemaining = EXAM_DURATION_SEC;
+    let timerInterval = null;
+    let reviewFilter = 'all';
+
+    // ==================== HELPERS ====================
+    function toBnNum(num) {
+      const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(num).replace(/\d/g, d => bnDigits[d]);
+    }
+
+    function formatTime(seconds) {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2500);
+    }
+
+    function getFilteredQuestions() {
+      if (activeSection === 'all') return questions;
+      return questions.filter(q => q.section === activeSection);
+    }
+
+    // ==================== TIMER ====================
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (isSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        timeRemaining--;
+        updateTimerDisplay();
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          showToast('সময় শেষ! পরীক্ষা স্বয়ংক্রিয়ভাবে সাবমিট হচ্ছে...');
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById('timerDisplay');
+      const box = document.getElementById('timerBox');
+      display.textContent = formatTime(Math.max(0, timeRemaining));
+      if (timeRemaining <= 300) {
+        box.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-rose-950/80 text-rose-300 border border-rose-600/70 animate-pulse';
+      } else {
+        box.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-indigo-950/70 text-indigo-300 border border-indigo-700/60 shadow-inner';
+      }
+    }
+
+    // ==================== RENDERING ====================
+    function renderSectionTabs() {
+      const container = document.getElementById('sectionTabs');
+      const sectionsPresent = new Set(questions.map(q => q.section));
+      container.innerHTML = DEFAULT_SECTIONS
+        .filter(sec => sec.id === 'all' || sectionsPresent.has(sec.id))
+        .map(sec => {
+          const isActive = activeSection === sec.id;
+          return `
+            <button onclick="selectSection('${sec.id}')"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${
+                isActive
+                  ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-900/40'
+                  : 'bg-slate-950/70 text-slate-300 border-slate-800 hover:border-slate-600 hover:text-white'
+              }">
+              ${sec.name}
+            </button>
+          `;
+        }).join('');
+    }
+
+    function updateModeButtons() {
+      const singleBtn = document.getElementById('modeSingleBtn');
+      const allBtn = document.getElementById('modeAllBtn');
+      if (viewMode === 'single') {
+        singleBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-indigo-600 text-white shadow';
+        allBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-400 hover:text-white';
+      } else {
+        allBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-indigo-600 text-white shadow';
+        singleBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-400 hover:text-white';
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const filtered = getFilteredQuestions();
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-slate-400">কোনো প্রশ্ন পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      if (currentIndex >= filtered.length) currentIndex = 0;
+
+      if (viewMode === 'single') {
+        const q = filtered[currentIndex];
+        container.innerHTML = buildQuestionCard(q, currentIndex, filtered.length, true);
+      } else {
+        container.innerHTML = filtered.map((q, idx) => buildQuestionCard(q, idx, filtered.length, false)).join('');
+      }
+    }
+
+    function buildQuestionCard(q, idx, totalInView, isSingle) {
+      const selected = answers[q.id];
+      const isSkipped = skipped.has(q.id);
+      let statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-800 text-slate-400 border border-slate-700">উত্তর দেননি</span>`;
+      if (selected !== undefined) {
+        statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-950/70 text-emerald-300 border border-emerald-700/60">উত্তর নির্বাচিত</span>`;
+      } else if (isSkipped) {
+        statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-950/70 text-amber-300 border border-amber-700/60">স্কিপ করা হয়েছে</span>`;
+      }
+
+      const optionsHtml = q.options.map((opt, oIdx) => {
+        const isSelected = selected === oIdx;
+        return `
+          <button type="button" onclick="selectOption(${q.id}, ${oIdx})"
+            class="option-card w-full text-left flex items-start gap-3 p-3.5 sm:p-4 rounded-xl border ${
+              isSelected
+                ? 'bg-indigo-950/60 border-indigo-500 text-white shadow-md shadow-indigo-950/50'
+                : 'bg-slate-950/60 border-slate-800 text-slate-200 hover:bg-slate-800/70'
+            }">
+            <span class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold border ${
+              isSelected
+                ? 'bg-indigo-600 text-white border-indigo-400'
+                : 'bg-slate-900 text-slate-400 border-slate-700'
+            }">${OPTION_LABELS[oIdx] || oIdx + 1}</span>
+            <span class="text-sm sm:text-base leading-snug pt-0.5">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const navFooter = isSingle ? `
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-4 mt-4 border-t border-slate-800">
+          <button onclick="prevQuestion()" ${idx === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+            <i class="fa-solid fa-chevron-left"></i> পূর্ববর্তী
+          </button>
+
+          <div class="flex items-center gap-2">
+            ${selected !== undefined ? `
+              <button onclick="clearAnswer(${q.id})" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900 hover:bg-rose-950/50 hover:border-rose-700/60 text-slate-300 hover:text-rose-300 transition">
+                <i class="fa-solid fa-eraser mr-1"></i> ক্লিয়ার
+              </button>
+            ` : ''}
+            <button onclick="skipQuestion(${q.id})" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-amber-700/60 bg-amber-950/40 hover:bg-amber-900/50 text-amber-300 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-forward-step"></i> স্কিপ করুন
+            </button>
+            <button onclick="nextQuestion()" ${idx === totalInView - 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+              পরবর্তী <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      ` : `
+        <div class="flex items-center justify-end gap-2 pt-3 mt-3 border-t border-slate-800/70">
+          ${selected !== undefined ? `
+            <button onclick="clearAnswer(${q.id})" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-rose-300 hover:bg-rose-950/40 transition">
+              <i class="fa-solid fa-eraser mr-1"></i> ক্লিয়ার
+            </button>
+          ` : `
+            <button onclick="skipQuestion(${q.id}, false)" class="px-3 py-1.5 rounded-lg text-xs font-medium text-amber-300/90 bg-amber-950/30 border border-amber-800/40 hover:bg-amber-900/40 transition">
+              <i class="fa-solid fa-forward-step mr-1"></i> স্কিপ
+            </button>
+          `}
+        </div>
+      `;
+
+      return `
+        <article id="question-card-${q.id}" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-lg animate-fade-in">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 text-xs font-bold">
+                প্রশ্ন ${toBnNum(q.id)}
+              </span>
+              <span class="text-xs text-slate-400 font-medium">${q.section}-বিভাগ</span>
+            </div>
+            ${statusBadge}
+          </div>
+
+          <h3 class="text-base sm:text-lg font-semibold text-white leading-relaxed mb-4">
+            ${q.q}
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+            ${optionsHtml}
+          </div>
+
+          ${navFooter}
+        </article>
+      `;
+    }
+
+    function renderPaletteAndCounts() {
+      const total = questions.length;
+      const answeredCount = Object.keys(answers).length;
+      const skippedCount = skipped.size;
+      const remainingCount = total - answeredCount - skippedCount;
+      const percent = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+      document.getElementById('totalQBadge').textContent = toBnNum(total);
+      document.getElementById('fullMarksBadge').textContent = toBnNum(total);
+      document.getElementById('paletteTotalCount').textContent = toBnNum(total);
+      document.getElementById('progressPercent').textContent = `${percent}% সম্পন্ন`;
+      document.getElementById('progressBar').style.width = `${percent}%`;
+
+      document.getElementById('legendAnswered').textContent = toBnNum(answeredCount);
+      document.getElementById('legendSkipped').textContent = toBnNum(skippedCount);
+      document.getElementById('legendUnanswered').textContent = toBnNum(Math.max(0, remainingCount));
+
+      document.getElementById('barAnswered').textContent = toBnNum(answeredCount);
+      document.getElementById('barSkipped').textContent = toBnNum(skippedCount);
+      document.getElementById('barRemaining').textContent = toBnNum(Math.max(0, remainingCount));
+
+      document.getElementById('modalAnswered').textContent = toBnNum(answeredCount);
+      document.getElementById('modalSkipped').textContent = toBnNum(skippedCount);
+      document.getElementById('modalRemaining').textContent = toBnNum(Math.max(0, remainingCount));
+
+      const palette = document.getElementById('questionPalette');
+      const filtered = getFilteredQuestions();
+      const activeQId = viewMode === 'single' && filtered[currentIndex] ? filtered[currentIndex].id : null;
+
+      palette.innerHTML = questions.map(q => {
+        const isAns = answers[q.id] !== undefined;
+        const isSkip = skipped.has(q.id);
+        const isCurrent = activeQId === q.id;
+        let cls = 'bg-slate-800 text-slate-300 border-slate-700 hover:border-slate-500';
+        if (isAns) {
+          cls = 'bg-emerald-600/90 text-white border-emerald-500';
+        } else if (isSkip) {
+          cls = 'bg-amber-500/90 text-slate-950 font-bold border-amber-400';
+        }
+        if (isCurrent) {
+          cls += ' ring-2 ring-indigo-400 ring-offset-2 ring-offset-slate-900';
+        }
+        return `
+          <button onclick="jumpToQuestion(${q.id})" class="palette-btn h-8 rounded-lg text-xs font-semibold border ${cls}">
+            ${toBnNum(q.id)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // ==================== INTERACTIONS ====================
+    function selectSection(secId) {
+      activeSection = secId;
+      currentIndex = 0;
+      renderSectionTabs();
+      renderQuestions();
+      renderPaletteAndCounts();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      updateModeButtons();
+      renderQuestions();
+      renderPaletteAndCounts();
+    }
+
+    function selectOption(qId, oIdx) {
+      if (isSubmitted) return;
+      answers[qId] = oIdx;
+      skipped.delete(qId);
+      renderQuestions();
+      renderPaletteAndCounts();
+    }
+
+    function clearAnswer(qId) {
+      if (isSubmitted) return;
+      delete answers[qId];
+      renderQuestions();
+      renderPaletteAndCounts();
+    }
+
+    function skipQuestion(qId, autoAdvance = true) {
+      if (isSubmitted) return;
+      if (answers[qId] === undefined) {
+        skipped.add(qId);
+      } else {
+        delete answers[qId];
+        skipped.add(qId);
+      }
+      if (autoAdvance && viewMode === 'single') {
+        const filtered = getFilteredQuestions();
+        if (currentIndex < filtered.length - 1) {
+          currentIndex++;
+        }
+      }
+      renderQuestions();
+      renderPaletteAndCounts();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestions();
+        renderPaletteAndCounts();
+      }
+    }
+
+    function nextQuestion() {
+      const filtered = getFilteredQuestions();
+      if (currentIndex < filtered.length - 1) {
+        currentIndex++;
+        renderQuestions();
+        renderPaletteAndCounts();
+      }
+    }
+
+    function jumpToQuestion(qId) {
+      if (viewMode === 'single') {
+        const filtered = getFilteredQuestions();
+        let idx = filtered.findIndex(q => q.id === qId);
+        if (idx === -1) {
+          activeSection = 'all';
+          renderSectionTabs();
+          idx = questions.findIndex(q => q.id === qId);
+        }
+        currentIndex = idx >= 0 ? idx : 0;
+        renderQuestions();
+        renderPaletteAndCounts();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        let el = document.getElementById(`question-card-${qId}`);
+        if (!el) {
+          activeSection = 'all';
+          renderSectionTabs();
+          renderQuestions();
+          el = document.getElementById(`question-card-${qId}`);
+        }
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // ==================== SUBMIT & SCORING ====================
+    function openSubmitModal() {
+      renderPaletteAndCounts();
+      document.getElementById('submitModal').classList.remove('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submitModal').classList.add('hidden');
+    }
+
+    function submitExam() {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      closeSubmitModal();
+
+      let correct = 0;
+      let wrong = 0;
+      let skippedCount = 0;
+
+      questions.forEach(q => {
+        const userAns = answers[q.id];
+        if (userAns === undefined) {
+          skippedCount++;
+        } else if (userAns === q.ans) {
+          correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const negative = wrong * 0.5;
+      const finalScore = correct - negative;
+      const timeTaken = EXAM_DURATION_SEC - Math.max(0, timeRemaining);
+
+      document.getElementById('finalScoreDisplay').textContent = toBnNum(finalScore.toFixed(2));
+      document.getElementById('resultFullMarks').textContent = toBnNum(questions.length);
+      document.getElementById('resCorrect').textContent = toBnNum(correct);
+      document.getElementById('resWrong').textContent = toBnNum(wrong);
+      document.getElementById('resSkipped').textContent = toBnNum(skippedCount);
+      document.getElementById('resNegative').textContent = `-${toBnNum(negative.toFixed(2))}`;
+      document.getElementById('resTimeTaken').textContent = formatTime(timeTaken);
+
+      const remarkEl = document.getElementById('resultRemark');
+      const pct = (finalScore / questions.length) * 100;
+      if (pct >= 75) {
+        remarkEl.textContent = "চমৎকার প্রস্তুতি! বিসিএস প্রিলিমিনারিতে আপনার সাফল্যের সম্ভাবনা অত্যন্ত উজ্জ্বল।";
+      } else if (pct >= 55) {
+        remarkEl.textContent = "ভালো চেষ্টা! ভুল হওয়া প্রশ্নগুলো ভালোভাবে রিভিশন দিন এবং নেগেটিভ মার্কিং কমানোর চেষ্টা করুন।";
+      } else {
+        remarkEl.textContent = "আরও অনুশীলন প্রয়োজন। যে বিষয়গুলোতে ভুল বেশি হয়েছে সেগুলো মনোযোগ দিয়ে পড়ুন।";
+      }
+
+      document.getElementById('examView').classList.add('hidden');
+      document.getElementById('bottomSubmitBar').classList.add('hidden');
+      document.getElementById('resultView').classList.remove('hidden');
+
+      reviewFilter = 'all';
+      renderReview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterReview(type) {
+      reviewFilter = type;
+      document.querySelectorAll('#reviewFilters .filter-btn').forEach(btn => {
+        if (btn.dataset.filter === type) {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition';
+        } else {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+        }
+      });
+      renderReview();
+    }
+
+    function renderReview() {
+      const container = document.getElementById('reviewContainer');
+      const items = questions.filter(q => {
+        const userAns = answers[q.id];
+        if (reviewFilter === 'correct') return userAns === q.ans;
+        if (reviewFilter === 'wrong') return userAns !== undefined && userAns !== q.ans;
+        if (reviewFilter === 'skipped') return userAns === undefined;
+        return true;
+      });
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-slate-400">এই ফিল্টারে কোনো প্রশ্ন নেই।</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(q => {
+        const userAns = answers[q.id];
+        const isCorrect = userAns === q.ans;
+        const isSkipped = userAns === undefined;
+
+        let badge = `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-950/70 text-emerald-300 border border-emerald-700/60"><i class="fa-solid fa-check mr-1"></i>সঠিক (+১.০০)</span>`;
+        if (isSkipped) {
+          badge = `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-950/70 text-amber-300 border border-amber-700/60"><i class="fa-solid fa-forward-step mr-1"></i>স্কিপ (০.০০)</span>`;
+        } else if (!isCorrect) {
+          badge = `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-950/70 text-rose-300 border border-rose-700/60"><i class="fa-solid fa-xmark mr-1"></i>ভুল (-০.৫০)</span>`;
+        }
+
+        const optionsHtml = q.options.map((opt, oIdx) => {
+          const isRightOpt = oIdx === q.ans;
+          const isUserOpt = oIdx === userAns;
+          let style = 'bg-slate-950/50 border-slate-800 text-slate-400';
+          let icon = '';
+          if (isRightOpt) {
+            style = 'bg-emerald-950/50 border-emerald-600/80 text-emerald-200 font-medium';
+            icon = '<i class="fa-solid fa-circle-check text-emerald-400 ml-auto shrink-0"></i>';
+          } else if (isUserOpt && !isRightOpt) {
+            style = 'bg-rose-950/50 border-rose-600/80 text-rose-200 font-medium';
+            icon = '<i class="fa-solid fa-circle-xmark text-rose-400 ml-auto shrink-0"></i>';
+          }
+          return `
+            <div class="flex items-center gap-3 p-3 rounded-xl border ${style}">
+              <span class="shrink-0 w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold bg-slate-900/70 border border-current/20">${OPTION_LABELS[oIdx] || oIdx + 1}</span>
+              <span class="text-sm">${opt}</span>
+              ${icon}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-md">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-indigo-300 text-xs font-bold">প্রশ্ন ${toBnNum(q.id)} (${q.section}-বিভাগ)</span>
+              ${badge}
+            </div>
+            <h3 class="text-base sm:text-lg font-semibold text-white mb-4">${q.q}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function retakeExam() {
+      answers = {};
+      skipped.clear();
+      isSubmitted = false;
+      timeRemaining = EXAM_DURATION_SEC;
+      activeSection = 'all';
+      currentIndex = 0;
+
+      document.getElementById('resultView').classList.add('hidden');
+      document.getElementById('examView').classList.remove('hidden');
+      document.getElementById('bottomSubmitBar').classList.remove('hidden');
+
+      renderSectionTabs();
+      updateModeButtons();
+      renderQuestions();
+      renderPaletteAndCounts();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== CUSTOM JSON UPLOAD ====================
+    function openUploadModal() {
+      document.getElementById('uploadModal').classList.remove('hidden');
+    }
+
+    function closeUploadModal() {
+      document.getElementById('uploadModal').classList.add('hidden');
+    }
+
+    function handleJsonUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const status = document.getElementById('uploadStatus');
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed) || parsed.length === 0 || !parsed[0].q || !Array.isArray(parsed[0].options)) {
+            throw new Error('অবৈধ JSON ফরম্যাট।');
+          }
+          questions = parsed.map((item, i) => ({
+            id: item.id || i + 1,
+            section: item.section || 'ক',
+            q: item.q,
+            options: item.options,
+            ans: typeof item.ans === 'number' ? item.ans : 0
+          }));
+          status.textContent = `সফলভাবে ${toBnNum(questions.length)}টি প্রশ্ন লোড হয়েছে!`;
+          status.className = 'text-xs mb-4 text-emerald-400';
+          status.classList.remove('hidden');
+          retakeExam();
+          setTimeout(closeUploadModal, 1000);
+        } catch (err) {
+          status.textContent = 'ফাইলটি পড়া যায়নি: ' + err.message;
+          status.className = 'text-xs mb-4 text-rose-400';
+          status.classList.remove('hidden');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToDefaultQuestions() {
+      questions = [...DEFAULT_QUESTIONS];
+      retakeExam();
+      closeUploadModal();
+      showToast('ডিফল্ট ৭০টি বিসিএস প্রশ্ন লোড করা হয়েছে।');
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSectionTabs();
+      updateModeButtons();
+      renderQuestions();
+      renderPaletteAndCounts();
+      startTimer();
+    });
+  </script>
+</body>
+</html>
